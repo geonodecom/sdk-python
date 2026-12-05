@@ -7,6 +7,8 @@ The format is inspired by Keep a Changelog.
 ## [Unreleased]
 
 - Synced with the production API spec.
+  - New model fields: `ExtractSyncResponse.job_id`.
+- Synced with the production API spec.
   - New model fields: `BatchStatusResponse.stop_reason`, `CrawlStatusResponse.stop_reason`.
 - Removed the outdated generated API and model pages from `docs/`; they predate several endpoints and were linked from nowhere. `docs/guide.md` is the reference.
 
