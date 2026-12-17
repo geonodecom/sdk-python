@@ -101,6 +101,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -171,6 +172,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -241,6 +243,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }

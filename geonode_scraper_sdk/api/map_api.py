@@ -101,6 +101,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -171,6 +172,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -241,6 +243,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -387,6 +390,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -473,6 +477,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -559,6 +564,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
