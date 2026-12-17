@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from geonode_scraper_sdk.models.map_link import MapLink
 from geonode_scraper_sdk.models.map_metadata import MapMetadata
 from typing import Optional, Set
@@ -29,11 +30,12 @@ class MapResponse(BaseModel):
     """
     MapResponse
     """ # noqa: E501
+    job_id: Optional[UUID] = None
     links: Optional[List[MapLink]] = Field(default=None, description="Discovered URLs with their discovery source")
     metadata: Optional[MapMetadata] = None
     success: StrictBool = Field(description="Whether the request succeeded")
     warning: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["links", "metadata", "success", "warning"]
+    __properties: ClassVar[List[str]] = ["job_id", "links", "metadata", "success", "warning"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +86,11 @@ class MapResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of metadata
         if self.metadata:
             _dict['metadata'] = self.metadata.to_dict()
+        # set to None if job_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.job_id is None and "job_id" in self.model_fields_set:
+            _dict['job_id'] = None
+
         # set to None if metadata (nullable) is None
         # and model_fields_set contains the field
         if self.metadata is None and "metadata" in self.model_fields_set:
@@ -106,6 +113,7 @@ class MapResponse(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "job_id": obj.get("job_id"),
             "links": [MapLink.from_dict(_item) for _item in obj["links"]] if obj.get("links") is not None else None,
             "metadata": MapMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
             "success": obj.get("success"),

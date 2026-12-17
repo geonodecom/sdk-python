@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from geonode_scraper_sdk.models.extraction_data import ExtractionData
 from geonode_scraper_sdk.models.extraction_metadata import ExtractionMetadata
 from typing import Optional, Set
@@ -30,9 +30,10 @@ class ExtractSyncResponse(BaseModel):
     ExtractSyncResponse
     """ # noqa: E501
     data: ExtractionData = Field(description="Extracted content in requested formats")
+    job_id: Optional[StrictStr] = None
     metadata: ExtractionMetadata = Field(description="Execution metadata")
     tokens_charged: StrictInt = Field(description="Number of tokens charged for this extraction")
-    __properties: ClassVar[List[str]] = ["data", "metadata", "tokens_charged"]
+    __properties: ClassVar[List[str]] = ["data", "job_id", "metadata", "tokens_charged"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +80,11 @@ class ExtractSyncResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of metadata
         if self.metadata:
             _dict['metadata'] = self.metadata.to_dict()
+        # set to None if job_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.job_id is None and "job_id" in self.model_fields_set:
+            _dict['job_id'] = None
+
         return _dict
 
     @classmethod
@@ -92,6 +98,7 @@ class ExtractSyncResponse(BaseModel):
 
         _obj = cls.model_validate({
             "data": ExtractionData.from_dict(obj["data"]) if obj.get("data") is not None else None,
+            "job_id": obj.get("job_id"),
             "metadata": ExtractionMetadata.from_dict(obj["metadata"]) if obj.get("metadata") is not None else None,
             "tokens_charged": obj.get("tokens_charged")
         })
