@@ -402,6 +402,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -472,6 +473,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -542,6 +544,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -697,6 +700,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -792,6 +796,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -887,6 +892,7 @@ class ExtractionApi:
             '401': "ErrorResponse",
             '404': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,

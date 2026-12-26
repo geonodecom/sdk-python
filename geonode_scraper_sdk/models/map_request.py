@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from geonode_scraper_sdk.models.proxy_settings import ProxySettings
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,9 +31,10 @@ class MapRequest(BaseModel):
     """ # noqa: E501
     ignore_query_parameters: Optional[StrictBool] = Field(default=True, description="Strip query parameters when normalizing discovered URLs")
     include_subdomains: Optional[StrictBool] = Field(default=False, description="When false (default), discovery is scoped to the exact seed host only. When true, the scope widens to the whole registrable domain: sibling subdomains found in the seed's sitemap/HTML are kept, and common subdomains (docs, blog, help, support) are actively probed for their own sitemaps.")
+    proxy: Optional[ProxySettings] = None
     search: Optional[StrictStr] = None
     url: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Base URL to discover links from. By default discovery is scoped to this exact host (treating a leading 'www.' as equivalent) and, when the URL has a path, to URLs under that path. Set include_subdomains=true to widen the scope.")
-    __properties: ClassVar[List[str]] = ["ignore_query_parameters", "include_subdomains", "search", "url"]
+    __properties: ClassVar[List[str]] = ["ignore_query_parameters", "include_subdomains", "proxy", "search", "url"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,6 +75,14 @@ class MapRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of proxy
+        if self.proxy:
+            _dict['proxy'] = self.proxy.to_dict()
+        # set to None if proxy (nullable) is None
+        # and model_fields_set contains the field
+        if self.proxy is None and "proxy" in self.model_fields_set:
+            _dict['proxy'] = None
+
         # set to None if search (nullable) is None
         # and model_fields_set contains the field
         if self.search is None and "search" in self.model_fields_set:
@@ -92,6 +102,7 @@ class MapRequest(BaseModel):
         _obj = cls.model_validate({
             "ignore_query_parameters": obj.get("ignore_query_parameters") if obj.get("ignore_query_parameters") is not None else True,
             "include_subdomains": obj.get("include_subdomains") if obj.get("include_subdomains") is not None else False,
+            "proxy": ProxySettings.from_dict(obj["proxy"]) if obj.get("proxy") is not None else None,
             "search": obj.get("search"),
             "url": obj.get("url")
         })

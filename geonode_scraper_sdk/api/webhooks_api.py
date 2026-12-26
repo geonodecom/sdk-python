@@ -64,7 +64,7 @@ class WebhooksApi:
     ) -> WebhookCreateResponse:
         """Register a webhook
 
-        Create a webhook subscription for a given event type and return its generated signing secret
+        Create a webhook subscription for a given event type and return its generated signing secret. `extract_completed` carries the page in `data.data`. When the endpoint answers 413, or the body is over 5 MiB, it is sent without the page: `data.content_omitted` is true and `data.status_url` is the path that returns the result.
 
         :param webhook_create: (required)
         :type webhook_create: WebhookCreate
@@ -101,6 +101,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -134,7 +135,7 @@ class WebhooksApi:
     ) -> ApiResponse[WebhookCreateResponse]:
         """Register a webhook
 
-        Create a webhook subscription for a given event type and return its generated signing secret
+        Create a webhook subscription for a given event type and return its generated signing secret. `extract_completed` carries the page in `data.data`. When the endpoint answers 413, or the body is over 5 MiB, it is sent without the page: `data.content_omitted` is true and `data.status_url` is the path that returns the result.
 
         :param webhook_create: (required)
         :type webhook_create: WebhookCreate
@@ -171,6 +172,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }
@@ -204,7 +206,7 @@ class WebhooksApi:
     ) -> RESTResponseType:
         """Register a webhook
 
-        Create a webhook subscription for a given event type and return its generated signing secret
+        Create a webhook subscription for a given event type and return its generated signing secret. `extract_completed` carries the page in `data.data`. When the endpoint answers 413, or the body is over 5 MiB, it is sent without the page: `data.content_omitted` is true and `data.status_url` is the path that returns the result.
 
         :param webhook_create: (required)
         :type webhook_create: WebhookCreate
@@ -241,6 +243,7 @@ class WebhooksApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "WebhookCreateResponse",
             '401': "ErrorResponse",
+            '403': "ErrorResponse",
             '422': "ErrorResponse",
             '500': "ErrorResponse",
         }
