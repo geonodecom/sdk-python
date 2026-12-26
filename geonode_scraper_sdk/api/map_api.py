@@ -101,6 +101,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -171,6 +172,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -241,6 +243,7 @@ class MapApi:
             '401': "ErrorResponse",
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -387,6 +390,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -473,6 +477,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -559,6 +564,7 @@ class MapApi:
             '400': "ErrorResponse",
             '401': "ErrorResponse",
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -690,7 +696,7 @@ class MapApi:
     ) -> MapResponse:
         """Discover all URLs under a base URL
 
-        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine.
+        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. When the site refuses the base URL and no sitemap lists a page of the map, the answer is an error and is not charged.
 
         :param map_request: (required)
         :type map_request: MapRequest
@@ -731,7 +737,7 @@ class MapApi:
             '402': "ErrorResponse",
             '403': "ErrorResponse",
             '408': "ErrorResponse",
-            '422': "HTTPValidationError",
+            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",
@@ -766,7 +772,7 @@ class MapApi:
     ) -> ApiResponse[MapResponse]:
         """Discover all URLs under a base URL
 
-        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine.
+        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. When the site refuses the base URL and no sitemap lists a page of the map, the answer is an error and is not charged.
 
         :param map_request: (required)
         :type map_request: MapRequest
@@ -807,7 +813,7 @@ class MapApi:
             '402': "ErrorResponse",
             '403': "ErrorResponse",
             '408': "ErrorResponse",
-            '422': "HTTPValidationError",
+            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",
@@ -842,7 +848,7 @@ class MapApi:
     ) -> RESTResponseType:
         """Discover all URLs under a base URL
 
-        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine.
+        Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. When the site refuses the base URL and no sitemap lists a page of the map, the answer is an error and is not charged.
 
         :param map_request: (required)
         :type map_request: MapRequest
@@ -883,7 +889,7 @@ class MapApi:
             '402': "ErrorResponse",
             '403': "ErrorResponse",
             '408': "ErrorResponse",
-            '422': "HTTPValidationError",
+            '422': "ErrorResponse",
             '429': "ErrorResponse",
             '500': "ErrorResponse",
             '503': "ErrorResponse",

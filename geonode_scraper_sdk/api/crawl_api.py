@@ -103,6 +103,7 @@ class CrawlApi:
             '404': None,
             '409': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,6 +175,7 @@ class CrawlApi:
             '404': None,
             '409': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -245,6 +247,7 @@ class CrawlApi:
             '404': None,
             '409': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -675,6 +678,7 @@ class CrawlApi:
             '401': None,
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -753,6 +757,7 @@ class CrawlApi:
             '401': None,
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -831,6 +836,7 @@ class CrawlApi:
             '401': None,
             '404': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -987,6 +993,7 @@ class CrawlApi:
             '400': "ErrorResponse",
             '401': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1073,6 +1080,7 @@ class CrawlApi:
             '400': "ErrorResponse",
             '401': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1159,6 +1167,7 @@ class CrawlApi:
             '400': "ErrorResponse",
             '401': None,
             '422': "HTTPValidationError",
+            '503': "ErrorResponse",
         }
         response_data = self.api_client.call_api(
             *_param,
